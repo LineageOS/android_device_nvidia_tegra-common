@@ -18,7 +18,7 @@ include device/nvidia/tegra-common/aosp-compat.mk
 
 TARGET_AUDIO_HAL              ?= baylibre
 TARGET_GRAPHICS               ?= mesa
-TARGET_GRAPHICS_ALLOCATOR_HAL ?= minigbm
+TARGET_GRAPHICS_ALLOCATOR_HAL ?= minigbm-upstream
 TARGET_LIGHT_HAL              ?= none
 TARGET_POWER_HAL              ?= perfmgr-lineage
 TARGET_THERMAL_HAL            ?= linaro-libpm
