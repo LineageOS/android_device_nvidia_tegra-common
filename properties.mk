@@ -1,3 +1,9 @@
+# Audio
+ifeq ($(TARGET_AUDIO_HAL),mainline)
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.audio.mainline.fast_latency_ms=10
+endif
+
 # Bluetooth
 ifneq ($(TARGET_BLUETOOTH_HAL),)
 PRODUCT_PROPERTY_OVERRIDES += \

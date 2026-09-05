@@ -16,7 +16,7 @@
 
 include device/nvidia/tegra-common/aosp-compat.mk
 
-TARGET_AUDIO_HAL              ?= baylibre
+TARGET_AUDIO_HAL              ?= mainline
 TARGET_GRAPHICS               ?= mesa
 TARGET_GRAPHICS_ALLOCATOR_HAL ?= minigbm-upstream
 TARGET_LIGHT_HAL              ?= none
@@ -26,6 +26,7 @@ TARGET_THERMAL_HAL            ?= linaro-libpm
 TARGET_TV_HDMI_CEC_HAL        ?= baylibre
 
 MAINLINE_COMMON_DISABLE_COMMON_PRODUCT_DEFS ?= true
+TARGET_AUDIO_MAINLINE_UCM_PROFILES          ?= tegra-hda
 TARGET_HAS_VIBRATOR                         ?= false
 TARGET_USES_MAINLINE_COMMON_AB_DEFS         ?= false
 
@@ -100,6 +101,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
 
 # Audio
+$(call soong_config_set_bool,mainline_audio,ffmpeg_passthrough,true)
 TARGET_EXCLUDES_AUDIOFX := true
 
 # Bluetooth
