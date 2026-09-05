@@ -19,7 +19,7 @@ void tegra_init::detect_model_devicetree()
     std::string hardware = property_get("ro.hardware");
 
     for (auto & device : tegra_devices) {
-        if (!device.name.compare(hardware)) {
+        if (!device.hardware.compare(hardware)) {
             chosen_device = &device;
             break;
         }
