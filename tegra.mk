@@ -21,6 +21,7 @@ TARGET_GRAPHICS               ?= mesa
 TARGET_GRAPHICS_ALLOCATOR_HAL ?= minigbm-upstream
 TARGET_LIGHT_HAL              ?= none
 TARGET_POWER_HAL              ?= perfmgr-lineage
+TARGET_SENSORS_HAL            ?=
 TARGET_THERMAL_HAL            ?= linaro-libpm
 TARGET_TV_HDMI_CEC_HAL        ?= baylibre
 
