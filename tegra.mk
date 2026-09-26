@@ -20,6 +20,7 @@ TARGET_AUDIO_HAL              ?= mainline
 TARGET_GRAPHICS               ?= mesa
 TARGET_GRAPHICS_ALLOCATOR_HAL ?= minigbm-upstream
 TARGET_LIGHT_HAL              ?= none
+TARGET_MEDIA_C2_HAL           ?= ffmpeg
 TARGET_POWER_HAL              ?= perfmgr-lineage
 TARGET_SENSORS_HAL            ?=
 TARGET_THERMAL_HAL            ?= linaro-libpm
