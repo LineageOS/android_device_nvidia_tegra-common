@@ -56,7 +56,7 @@ $(1): $(DTC_HOST)
 	@cp -R $(LIBAVB_PATH) $(dir $1)/edk2-nvidia/Silicon/NVIDIA/Library/AvbLib/libavb
 	@export PYTHON_COMMAND=$(BUILD_TOOLS_PATH)/python3 && \
 		export WORKSPACE=$(abspath $(dir $1)) && \
-		export PACKAGES_PATH=$(abspath $(dir $1))/edk2-nvidia:$(abspath $(dir $1))/edk2:$(abspath $(dir $1))/edk2-non-osi:$(abspath $(dir $1))/edk2-platforms:$(abspath $(dir $1))/edk2-nvidia-non-osi:$(abspath $(dir $1))/edk2-platforms/Features/Intel/OutOfBandManagement && \
+		export PACKAGES_PATH=$(abspath $(dir $1))/edk2-nvidia:$(abspath $(dir $1))/edk2:$(abspath $(dir $1))/edk2-non-osi:$(abspath $(dir $1))/edk2-platforms:$(abspath $(dir $1))/edk2-platforms/Features:$(abspath $(dir $1))/edk2-nvidia-non-osi:$(abspath $(dir $1))/edk2-platforms/Features/Intel/OutOfBandManagement && \
 		export IASL_PREFIX=$(LINEAGE_TOOLS_PATH)/bin/ && \
 		export DTC_PREFIX=$(abspath $(dir $(DTC_HOST)))/ && \
 		export $(TOOLCHAIN_VARS) && \
