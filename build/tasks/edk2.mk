@@ -45,6 +45,7 @@ endif
 # 3: Optional build paramters
 define edk2_rule
 $(1): $(DTC_HOST)
+	@rm -rf $(dir $1)
 	@mkdir -p $(dir $1)
 	@cp -R $(TIANOCORE_PATH)/edk2 $(dir $1)/
 	@cp -R $(TIANOCORE_PATH)/edk2-non-osi $(dir $1)/
