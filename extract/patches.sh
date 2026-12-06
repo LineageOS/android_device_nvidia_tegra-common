@@ -232,6 +232,26 @@ function patch_nvgpu() {
   echo "";
 }
 
+# glMaxShaderCompilerThreadsKHR tears down the shared GLSL link thread pool without holding its
+# lock, so concurrent callers (e.g. Rive in Spotify) double free it. Only record the thread count.
+function patch_glcore() {
+  echo -n "Patching glcore to not tear down the link thread pool on glMaxShaderCompilerThreadsKHR...";
+
+  local lib="${LINEAGE_ROOT}/${OUTDIR}/common/rel-shield-r/nvgpu/lib/libglcore.so";
+  local lib64="${LINEAGE_ROOT}/${OUTDIR}/common/rel-shield-r/nvgpu/lib64/libglcore.so";
+
+  # b.w __glThreadLinkTerminate -> bx lr; nop
+  if [ "$(xxd -s 0x64726c -l 4 -p ${lib})" == "0cf138bc" ]; then
+    printf '\x70\x47\x00\xbf' | dd of=${lib} bs=1 seek=$((0x64726c)) conv=notrunc status=none;
+  fi
+  # b __glThreadLinkTerminate -> ret
+  if [ "$(xxd -s 0xb56468 -l 4 -p ${lib64})" == "3e130714" ]; then
+    printf '\xc0\x03\x5f\xd6' | dd of=${lib64} bs=1 seek=$((0xb56468)) conv=notrunc status=none;
+  fi
+
+  echo "";
+}
+
 function patch_tnspec() {
   echo -n "Patching tnspec python script to support python3...";
 
@@ -326,5 +346,6 @@ patch_nvcamera;
 patch_keymaster;
 patch_widevine;
 patch_nvgpu;
+patch_glcore;
 patch_tnspec;
 patch_hidl;
