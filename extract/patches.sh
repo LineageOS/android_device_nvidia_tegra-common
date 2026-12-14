@@ -313,6 +313,18 @@ function patch_hidl() {
   echo "";
 }
 
+function patch_nvgpu_blobs() {
+  echo -n "Patching nvgpu gralloc and hwcomposer blobs...";
+
+  python3 ${LINEAGE_ROOT}/device/nvidia/tegra-common/extract/patch_nvgpu_blobs.py gralloc32 ${LINEAGE_ROOT}/${OUTDIR}/common/rel-shield-r/nvgpu/lib/hw/gralloc.tegra.so
+  python3 ${LINEAGE_ROOT}/device/nvidia/tegra-common/extract/patch_nvgpu_blobs.py gralloc64 ${LINEAGE_ROOT}/${OUTDIR}/common/rel-shield-r/nvgpu/lib64/hw/gralloc.tegra.so
+  python3 ${LINEAGE_ROOT}/device/nvidia/tegra-common/extract/patch_nvgpu_blobs.py hwc64 ${LINEAGE_ROOT}/${OUTDIR}/common/rel-shield-r/nvgpu/nodolby/lib64/libnvhwcomposer.so
+  python3 ${LINEAGE_ROOT}/device/nvidia/tegra-common/extract/patch_nvgpu_blobs.py hwc64 ${LINEAGE_ROOT}/${OUTDIR}/common/rel-shield-r/nvgpu/dolby/lib64/libnvhwcomposer.so
+  python3 ${LINEAGE_ROOT}/device/nvidia/tegra-common/extract/patch_nvgpu_blobs.py hwc32 ${LINEAGE_ROOT}/${OUTDIR}/common/rel-shield-r/nvgpu/dolby/lib/libnvhwcomposer.so
+
+  echo "";
+}
+
 fetch_bcm4356_patchfile;
 chmod_tegraflash;
 patch_nvcontrol;
@@ -328,3 +340,4 @@ patch_widevine;
 patch_nvgpu;
 patch_tnspec;
 patch_hidl;
+patch_nvgpu_blobs;
