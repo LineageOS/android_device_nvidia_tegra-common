@@ -73,10 +73,15 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.tegra.glc.gpu_max=-1 \
     ro.vendor.tegra.glc.gpu_pri=15 \
     ro.vendor.tegra.glc.emc_min=4080 \
-    ro.surface_flinger.vsync_event_phase_offset_ns=100000 \
-    ro.surface_flinger.vsync_sf_event_phase_offset_ns=100000 \
-    debug.sf.high_fps_late_app_phase_offset_ns=100000 \
-    debug.sf.high_fps_late_sf_phase_offset_ns=100000
+    debug.sf.use_phase_offsets_as_durations=1 \
+    debug.sf.late.sf.duration=12000000 \
+    debug.sf.late.app.duration=16600000 \
+    debug.sf.early.sf.duration=13500000 \
+    debug.sf.early.app.duration=16600000 \
+    debug.sf.earlyGl.sf.duration=14500000 \
+    debug.sf.earlyGl.app.duration=16600000 \
+    debug.sf.hwc.min.duration=0 \
+    debug.sf.auto_latch_unsignaled=1
 
 ifneq ($(PRODUCT_IS_ATV),true)
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
