@@ -83,12 +83,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     debug.sf.hwc.min.duration=0 \
     debug.sf.auto_latch_unsignaled=1
 
-ifneq ($(PRODUCT_IS_ATV),true)
-PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    ro.lib_gui.buffer_dequeue_timeout_ms=60 \
-    ro.lib_gui.fence_timeout_ms=60
-endif
-
 ifneq ($(filter video, $(TARGET_TEGRA_DOLBY)),)
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.tegra.deepisp.cpu_min=-1 \
