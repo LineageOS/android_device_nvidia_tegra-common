@@ -14,6 +14,7 @@
 
 PRODUCT_PACKAGES += \
     vendor.nvidia.hardware.camera.provider@2.4-service \
+    android.hardware.graphics.common-V1-ndk_platform.vendor:64 \
     camera.tegra \
     libnvargus \
     model_frontal.xml
